@@ -1,0 +1,38 @@
+services:
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - loop
+
+  server:
+    build: ./server
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/loop
+      PORT: 5000
+      CLIENT_URL: http://localhost
+      CLERK_SECRET_KEY: ${CLERK_SECRET_KEY}
+    depends_on:
+      - mongo
+    networks:
+      - loop
+
+  client:
+    build:
+      context: ./client
+      args:
+        VITE_CLERK_PUBLISHABLE_KEY: ${VITE_CLERK_PUBLISHABLE_KEY}
+        # VITE_API_URL intentionally empty: nginx proxies /api/ to server
+    ports:
+      - "80:80"
+    depends_on:
+      - server
+    networks:
+      - loop
+
+volumes:
+  mongo_data:
+
+networks:
+  loop:
