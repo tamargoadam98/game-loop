@@ -1,0 +1,24 @@
+.feed {
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.feed .swiper {
+  height: 100%;
+}
+
+.feed .swiper-slide {
+  height: 100vh;
+}
+
+.feed__loading,
+.feed__error,
+.feed__empty {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
