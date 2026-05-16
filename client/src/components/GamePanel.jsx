@@ -4,6 +4,7 @@ import './GamePanel.css';
 
 export function GamePanel({ game, isActive }) {
   const [uiVisible, setUiVisible] = useState(false);
+  const [engaged, setEngaged] = useState(false);
   const [liked, setLiked] = useState(false);
   const [disliked, setDisliked] = useState(false);
   const hideTimer = useRef(null);
@@ -20,8 +21,16 @@ export function GamePanel({ game, isActive }) {
   }, []);
 
   useEffect(() => {
-    if (!isActive) setUiVisible(false);
+    if (!isActive) {
+      setUiVisible(false);
+      setEngaged(false);
+    }
   }, [isActive]);
+
+  const handleEngage = useCallback(() => {
+    setEngaged(true);
+    setUiVisible(false);
+  }, []);
 
   const handleLike = useCallback(() => {
     if (liked) return;
@@ -58,7 +67,7 @@ export function GamePanel({ game, isActive }) {
       <div className="game-panel__scanline" />
 
       <div className="game-panel__overlay">
-        <div className={`game-panel__meta ${uiVisible ? 'visible' : ''}`}>
+        <div className={`game-panel__meta ${uiVisible || !engaged ? 'visible' : ''}`}>
           <div className="game-panel__title">{game.title}</div>
           {game.developer_name && (
             <div className="game-panel__dev">{game.developer_name}</div>
@@ -99,7 +108,17 @@ export function GamePanel({ game, isActive }) {
         </div>
       </div>
 
-      <div className="game-panel__tap-zone" onClick={showUI} />
+      {/* Covers the iframe before user engages — lets scroll events reach Swiper */}
+      {!engaged && (
+        <div className="game-panel__engage" onClick={handleEngage}>
+          <span className="game-panel__engage-hint">click to play</span>
+        </div>
+      )}
+
+      {/* Right-edge tap zone to reveal ghost UI (only when engaged) */}
+      {engaged && (
+        <div className="game-panel__tap-zone" onClick={showUI} />
+      )}
     </div>
   );
 }

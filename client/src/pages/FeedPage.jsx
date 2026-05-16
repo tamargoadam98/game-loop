@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
+import { Mousewheel, Keyboard } from 'swiper/modules';
 import 'swiper/css';
 import { useGames } from '../hooks/useGames';
 import { useInteractions } from '../hooks/useInteractions';
@@ -45,9 +46,12 @@ export function FeedPage() {
   return (
     <div className="feed">
       <Swiper
+        modules={[Mousewheel, Keyboard]}
         direction="vertical"
         slidesPerView={1}
         speed={300}
+        mousewheel={{ thresholdDelta: 20, thresholdTime: 500, forceToAxis: true }}
+        keyboard={{ enabled: true, onlyInViewport: false }}
         onSlideChange={handleSlideChange}
         style={{ height: '100vh' }}
       >

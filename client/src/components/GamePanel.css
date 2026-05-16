@@ -138,3 +138,31 @@
   z-index: 4;
   cursor: pointer;
 }
+
+/* Pre-engage overlay — captures scroll/wheel so Swiper can navigate */
+.game-panel__engage {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.game-panel__engage-hint {
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.25);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.game-panel__engage:hover .game-panel__engage-hint {
+  color: rgba(0, 212, 255, 0.7);
+  border-color: rgba(0, 212, 255, 0.3);
+}
