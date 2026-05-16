@@ -35,7 +35,7 @@ export function ProfilePage() {
       <div className="profile__header">
         <div className="profile__avatar">
           {user?.imageUrl
-            ? <img src={user.imageUrl} alt="avatar" width={64} height={64} />
+            ? <img src={user.imageUrl} alt="avatar" width={72} height={72} />
             : user?.firstName?.[0] ?? '?'
           }
         </div>
@@ -45,7 +45,10 @@ export function ProfilePage() {
           </div>
           {memberSince && <div className="profile__since">Member since {memberSince}</div>}
         </div>
+        <button className="profile__signout" onClick={handleSignOut}>Sign out</button>
       </div>
+
+      <div className="profile__divider" />
 
       <div>
         <div className="profile__section-title">Liked Games</div>
@@ -61,10 +64,6 @@ export function ProfilePage() {
           </div>
         )}
       </div>
-
-      <button className="profile__signout" onClick={handleSignOut}>
-        Sign out
-      </button>
     </div>
   );
 }

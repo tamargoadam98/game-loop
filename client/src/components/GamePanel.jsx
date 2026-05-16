@@ -2,11 +2,12 @@ import { useState, useCallback, useRef, useEffect } from 'react';
 import { useInteractions } from '../hooks/useInteractions';
 import './GamePanel.css';
 
-export function GamePanel({ game, isActive }) {
+export function GamePanel({ game, isActive, isLiked = false }) {
   const [uiVisible, setUiVisible] = useState(false);
   const [engaged, setEngaged] = useState(false);
-  const [liked, setLiked] = useState(false);
+  const [localLiked, setLocalLiked] = useState(false);
   const [disliked, setDisliked] = useState(false);
+  const liked = localLiked || isLiked;
   const hideTimer = useRef(null);
   const { like, dislike } = useInteractions();
 
@@ -34,7 +35,7 @@ export function GamePanel({ game, isActive }) {
 
   const handleLike = useCallback(() => {
     if (liked) return;
-    setLiked(true);
+    setLocalLiked(true);
     setDisliked(false);
     like.mutate(game._id);
     clearTimeout(hideTimer.current);
@@ -44,7 +45,7 @@ export function GamePanel({ game, isActive }) {
   const handleDislike = useCallback(() => {
     if (disliked) return;
     setDisliked(true);
-    setLiked(false);
+    setLocalLiked(false);
     dislike.mutate(game._id);
     clearTimeout(hideTimer.current);
     hideTimer.current = setTimeout(() => setUiVisible(false), 3000);
@@ -115,8 +116,8 @@ export function GamePanel({ game, isActive }) {
         </div>
       )}
 
-      {/* Right-edge tap zone to reveal ghost UI (only when engaged) */}
-      {engaged && (
+      {/* Right-edge tap zone to reveal ghost UI (only when engaged and UI is hidden) */}
+      {engaged && !uiVisible && (
         <div className="game-panel__tap-zone" onClick={showUI} />
       )}
     </div>
