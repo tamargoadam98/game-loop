@@ -116,7 +116,6 @@ export function GamePanel({ game, isActive, isLiked = false }) {
         </div>
       )}
 
-      {/* Right-edge tap zone to reveal ghost UI (only when engaged and UI is hidden) */}
       {engaged && !uiVisible && (
         <div className="game-panel__tap-zone" onClick={showUI} />
       )}
