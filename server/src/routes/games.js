@@ -23,6 +23,11 @@ router.get('/:id', async (req, res, next) => {
     }
     res.json({ success: true, data: game });
   } catch (err) {
+    if (err.name === 'CastError') {
+      const castErr = new Error('Invalid game ID');
+      castErr.status = 400;
+      return next(castErr);
+    }
     next(err);
   }
 });

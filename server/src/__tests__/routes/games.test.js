@@ -53,6 +53,12 @@ describe('GET /api/games/:id', () => {
     expect(res.body.success).toBe(false);
   });
 
+  it('returns 400 for malformed id', async () => {
+    const res = await request(app).get('/api/games/not-a-valid-id');
+    expect(res.status).toBe(400);
+    expect(res.body.success).toBe(false);
+  });
+
   it('returns game by id', async () => {
     const game = await Game.create({ title: 'Test Game', iframe_url: 'https://example.com' });
     const res = await request(app).get(`/api/games/${game._id}`);
