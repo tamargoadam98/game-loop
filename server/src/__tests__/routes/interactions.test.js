@@ -67,3 +67,29 @@ describe('POST /api/interactions/impression', () => {
     expect(interaction.dwell_time).toBe(5000);
   });
 });
+
+describe('GET /api/interactions/liked-games', () => {
+  it('returns liked games for the authenticated user', async () => {
+    await request(app)
+      .post('/api/interactions/like')
+      .set('Authorization', 'Bearer fake-token')
+      .send({ game_id: game._id });
+
+    const res = await request(app)
+      .get('/api/interactions/liked-games')
+      .set('Authorization', 'Bearer fake-token');
+
+    expect(res.status).toBe(200);
+    expect(res.body.data).toHaveLength(1);
+    expect(res.body.data[0].title).toBe('Test Game');
+  });
+
+  it('returns empty array if user has no likes', async () => {
+    const res = await request(app)
+      .get('/api/interactions/liked-games')
+      .set('Authorization', 'Bearer fake-token');
+
+    expect(res.status).toBe(200);
+    expect(res.body.data).toHaveLength(0);
+  });
+});

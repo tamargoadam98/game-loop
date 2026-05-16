@@ -52,4 +52,24 @@ router.post('/impression', clerkAuth, async (req, res, next) => {
   }
 });
 
+router.get('/liked-games', clerkAuth, async (req, res, next) => {
+  try {
+    const user = await User.findOne({ clerkUserId: req.auth.userId });
+    if (!user) return res.json({ success: true, data: [] });
+
+    const interactions = await Interaction.find({
+      user_id: user._id,
+      type: 'like',
+    })
+      .sort({ timestamp: -1 })
+      .populate('game_id')
+      .lean();
+
+    const data = interactions.map((i) => i.game_id).filter(Boolean);
+    res.json({ success: true, data });
+  } catch (err) {
+    next(err);
+  }
+});
+
 module.exports = router;
